@@ -1072,10 +1072,6 @@ Optimize
 Production Thinking
 ```
 
-> **The code is the experiment.
-> The README is the memory.
-> The concepts are the real asset.**
-
 ---
 
 # 👨‍💻 Author
