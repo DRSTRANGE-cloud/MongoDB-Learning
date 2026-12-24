@@ -1006,37 +1006,6 @@ Use the handbook together with the practical examples.
 
 ---
 
-# 📝 Personal Learning Notes
-
-For every new MongoDB concept, document it using:
-
-```text
-Concept:
-────────────────────────────
-
-What is it?
-
-Why does it exist?
-
-When should I use it?
-
-How does it work?
-
-Basic syntax:
-
-Small example:
-
-Common mistakes:
-
-Performance considerations:
-
-Where did I use it?
-```
-
-This turns the repository into a **personal knowledge base** rather than a collection of copied tutorials.
-
----
-
 # 🧰 Tech Stack
 
 <p align="center">
@@ -1047,30 +1016,6 @@ This turns the repository into a **personal knowledge base** rather than a colle
   <img src="https://img.shields.io/badge/EJS-B4CA65?style=flat-square&logo=ejs&logoColor=black" />
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
 </p>
-
----
-
-# 📊 Repository Philosophy
-
-This repository is intentionally **evolving**.
-
-New concepts will be added as I learn them, and existing examples may be refactored as my understanding improves.
-
-```text
-Beginner
-   ↓
-Understand
-   ↓
-Implement
-   ↓
-Experiment
-   ↓
-Build
-   ↓
-Optimize
-   ↓
-Production Thinking
-```
 
 ---
 
@@ -1090,7 +1035,6 @@ Software Engineering • Backend • Full-Stack • AI/ML
 **Learn. Build. Debug. Understand. Repeat.**
 
 </p>
-
 ---
 
 ## 📜 License
