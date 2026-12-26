@@ -29,7 +29,22 @@ I use this repository to:
 * 📝 Keep revision notes and mental models
 * 🔄 Return to old concepts when building future projects
 
+<<<<<<< Updated upstream
 > **Learn → Implement → Break → Debug → Understand → Document → Reuse**
+=======
+| Stage | Topic                              |  Status   |
+| :---: | ---------------------------------- | :-------: |
+|  01   | Fundamentals, documents and BSON   | Learning  |
+|  02   | CRUD, queries and update operators | Practised |
+|  03   | Node.js and Mongoose               | Practised |
+|  04   | Express integration                | Expanding |
+|  05   | Aggregation and indexing           |   Next    |
+|  06   | Advanced modeling and production   |   Next    |
+
+## Contents
+
+[Core concepts](#1-core-concepts) · [CRUD](#2-crud) · [Querying](#3-querying) · [Data modeling](#4-data-modeling) · [Mongoose](#5-mongoose) · [Express](#6-express-integration) · [Aggregation](#7-aggregation) · [Indexes](#8-indexes-and-performance) · [Production](#9-security-and-production) · [Revision](#10-five-minute-revision) · [Labs](#practical-learning-labs)
+>>>>>>> Stashed changes
 
 ---
 
@@ -77,7 +92,18 @@ I use this repository to:
                     └─────────────────────┘
 ```
 
+<<<<<<< Updated upstream
 ### 📈 Learning Progression
+=======
+| SQL         | MongoDB                      |
+| ----------- | ---------------------------- |
+| Database    | Database                     |
+| Table       | Collection                   |
+| Row         | Document                     |
+| Column      | Field                        |
+| Primary key | `_id`                        |
+| JOIN        | `$lookup`, or embed the data |
+>>>>>>> Stashed changes
 
 | Stage | Area                    |    Status    |
 | :---: | ----------------------- | :----------: |
@@ -120,7 +146,16 @@ MongoDB
 └── Collection
 ```
 
+<<<<<<< Updated upstream
 ### 🧩 Core Terminology
+=======
+| Task   | One           | Many           |
+| ------ | ------------- | -------------- |
+| Create | `insertOne()` | `insertMany()` |
+| Read   | `findOne()`   | `find()`       |
+| Update | `updateOne()` | `updateMany()` |
+| Delete | `deleteOne()` | `deleteMany()` |
+>>>>>>> Stashed changes
 
 | MongoDB    | Concept                                      |
 | ---------- | -------------------------------------------- |
@@ -131,7 +166,91 @@ MongoDB
 | `_id`      | Unique document identifier                   |
 | BSON       | Binary representation of JSON-like documents |
 
+<<<<<<< Updated upstream
 ### 🧠 Mental Model
+=======
+db.users.insertOne({ name: "Asha", age: 20 })
+db.users.find({ age: 20 })
+db.users.updateOne({ name: "Asha" }, { $set: { age: 21 } })
+db.users.deleteOne({ name: "Asha" })
+```
+
+**Common update operators**
+
+| Operator          | Effect                         |
+| ----------------- | ------------------------------ |
+| `$set` / `$unset` | Set or remove a field          |
+| `$inc`            | Increase or decrease a number  |
+| `$push` / `$pull` | Add to or remove from an array |
+| `$addToSet`       | Add to an array only if absent |
+
+> **Watch out:** `updateMany({}, ...)` and `deleteMany({})` affect every document. Run the filter with `find()` first.
+
+## 3. Querying
+
+Every query answers: **which documents, which fields, what order, how many?**
+
+```javascript
+db.users
+  .find(
+    { age: { $gte: 18 } }, // filter
+    { name: 1, age: 1, _id: 0 }, // projection
+  )
+  .sort({ age: -1 }) // 1 ascending, -1 descending
+  .skip(10)
+  .limit(10);
+```
+
+| Group      | Operators                                          |
+| ---------- | -------------------------------------------------- |
+| Comparison | `$eq` `$ne` `$gt` `$gte` `$lt` `$lte` `$in` `$nin` |
+| Logical    | `$and` `$or` `$not` `$nor`                         |
+| Element    | `$exists` `$type`                                  |
+| Array      | `$all` `$size` `$elemMatch`                        |
+
+```javascript
+// Conditions in one object are AND by default
+db.users.find({ age: { $gte: 18 }, "address.city": "Pune" });
+
+db.users.find({ $or: [{ age: 18 }, { age: 21 }] });
+
+// $elemMatch: ONE array element must satisfy all conditions
+db.students.find({
+  scores: { $elemMatch: { subject: "DBMS", marks: { $gt: 80 } } },
+});
+```
+
+> `skip()` slows down on deep pages. For large data, filter on the last value seen: `find({ _id: { $gt: lastId } }).sort({ _id: 1 }).limit(10)`.
+
+## 4. Data modeling
+
+**Rule: data that is read together is usually stored together.**
+
+| Embed when                     | Reference when                       |
+| ------------------------------ | ------------------------------------ |
+| The data belongs to the parent | The data is shared by many documents |
+| It is read with the parent     | It is often read on its own          |
+| Its size stays small           | It can grow without limit            |
+
+```javascript
+// Embed
+{ name: "Asha", address: { city: "Pune", pin: "411001" } }
+
+// Reference
+{ title: "My post", authorId: ObjectId("...") }
+```
+
+| Relationship                      | Typical choice                        |
+| --------------------------------- | ------------------------------------- |
+| One-to-one                        | Embed                                 |
+| One-to-few (user → addresses)     | Embed an array                        |
+| One-to-many (product → reviews)   | Reference from the child              |
+| Many-to-many (students ↔ courses) | Array of IDs, or a linking collection |
+
+## 5. Mongoose
+
+Mongoose is an **ODM** (Object Data Modeling library). It adds schemas, validation and middleware on top of the official driver.
+>>>>>>> Stashed changes
 
 ```text
 Database
@@ -168,6 +287,7 @@ CREATE  READ  UPDATE  DELETE
 | 🟡 Update | Modify data   | `updateOne()` |
 | 🔴 Delete | Remove data   | `deleteOne()` |
 
+<<<<<<< Updated upstream
 ### Example
 
 ```javascript
@@ -182,6 +302,66 @@ db.users.updateOne(
 
 db.users.deleteOne({
   name: "Deepak Yadav"
+=======
+const todoSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    desc: String,
+    isDone: { type: Boolean, default: false },
+  },
+  { timestamps: true }, // adds createdAt and updatedAt
+);
+
+const Todo = mongoose.model("Todo", todoSchema); // collection: todos
+
+async function main() {
+  await mongoose.connect(process.env.MONGO_URI);
+
+  const todo = await Todo.create({ name: "Revise MongoDB" });
+  const pending = await Todo.find({ isDone: false }).lean();
+
+  await Todo.findByIdAndUpdate(
+    todo._id,
+    { isDone: true },
+    { new: true, runValidators: true },
+  );
+
+  await mongoose.disconnect();
+}
+
+main().catch(console.error);
+```
+
+**Remember**
+
+- `lean()` returns plain objects. It is faster for read-only work, but has no `save()`.
+- Update methods skip validators unless you set `runValidators: true`.
+- Without `new: true`, `findByIdAndUpdate` returns the document **before** the update.
+- `unique: true` creates an index. It is not a validator.
+- `populate()` loads referenced documents using extra queries.
+
+## 6. Express integration
+
+```text
+Request → Route → Controller → Model → MongoDB → Response (JSON or EJS view)
+```
+
+```javascript
+app.use(express.json());
+
+app.post("/todos", async (req, res) => {
+  try {
+    const { name, desc } = req.body ?? {}; // accept only expected fields
+    const todo = await Todo.create({ name, desc });
+    res.status(201).json(todo);
+  } catch (err) {
+    if (err.name === "ValidationError") {
+      return res.status(400).json({ error: err.message });
+    }
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+>>>>>>> Stashed changes
 });
 ```
 
@@ -189,6 +369,7 @@ db.users.deleteOne({
 
 Whenever writing a MongoDB operation, think:
 
+<<<<<<< Updated upstream
 ```text
 1️⃣ Which collection?
        ↓
@@ -202,12 +383,96 @@ Whenever writing a MongoDB operation, think:
 ```
 
 This mental model becomes extremely useful as queries become more complex.
+=======
+A **pipeline** passes documents through stages, and each stage transforms the output of the previous one.
+
+```javascript
+db.orders.aggregate([
+  { $match: { status: "delivered" } }, // filter early
+  { $group: { _id: "$customerId", total: { $sum: "$amount" } } }, // summarise
+  { $sort: { total: -1 } },
+  { $limit: 5 },
+]);
+```
+
+| Stage              | SQL idea                  |
+| ------------------ | ------------------------- |
+| `$match`           | `WHERE` / `HAVING`        |
+| `$group`           | `GROUP BY`                |
+| `$project`         | `SELECT`                  |
+| `$sort` / `$limit` | `ORDER BY` / `LIMIT`      |
+| `$lookup`          | `LEFT OUTER JOIN`         |
+| `$unwind`          | One row per array element |
+
+## 8. Indexes and performance
+
+An index lets MongoDB find documents without scanning the whole collection.
+
+```javascript
+db.users.createIndex({ email: 1 }, { unique: true });
+db.orders.createIndex({ customerId: 1, createdAt: -1 });
+
+db.orders
+  .find({ customerId: 42 })
+  .sort({ createdAt: -1 })
+  .explain("executionStats");
+```
+
+- In `explain()`, `IXSCAN` means an index was used and `COLLSCAN` means a full scan.
+- Compare `totalDocsExamined` with `nReturned`. They should be close.
+- Order compound indexes by **Equality, Sort, Range** as a starting rule.
+- Indexes speed up reads but cost storage and slower writes. Add them for real queries.
+
+## 9. Security and production
+
+- Keep credentials in `.env`, add it to `.gitignore`, and commit only `.env.example`.
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/todoApp
+```
+
+- **Prevent query injection:** never pass `req.body` straight into a filter. An input such as `{ "$ne": null }` can change what the query matches. Validate that values have the expected type.
+- Give the database user only the permissions it needs, and restrict network access in Atlas.
+- Hash passwords (bcrypt or Argon2). Never store them as plain text.
+- Single-document writes are atomic. Use **transactions** (replica set required) when several documents must change together.
+- Plan backups and test restoring them.
+
+## 10. Five-minute revision
+
+| Question                    | Short answer                                                               |
+| --------------------------- | -------------------------------------------------------------------------- |
+| Collection vs document?     | A collection is a group of documents.                                      |
+| What is `_id`?              | The unique, indexed identifier of a document.                              |
+| `updateOne` without `$set`? | Rejected. Use an update operator, or `replaceOne` to replace the document. |
+| Embed or reference?         | Decide by how data is read, written and grows.                             |
+| Schema vs model?            | A schema defines rules; a model runs queries.                              |
+| Driver vs Mongoose?         | The driver talks to MongoDB; Mongoose adds modeling on top.                |
+| Why index?                  | To avoid scanning every document.                                          |
+| Why `$match` first?         | Later stages get less data, and it can use an index.                       |
+
+**Debugging checklist**
+
+1. Is MongoDB running and the connection string correct?
+2. Are you in the expected database and collection?
+3. Does the filter return documents with `find()`?
+4. Do the types match? `"21"` is not `21`.
+5. Did you `await` the query?
+>>>>>>> Stashed changes
 
 ---
 
 # 🔎 3. MongoDB Querying
 
+<<<<<<< Updated upstream
 The next step after CRUD is learning how to **select exactly the data you need**.
+=======
+| Lab                     | Focus                             | Practice                                            |
+| ----------------------- | --------------------------------- | --------------------------------------------------- |
+| `CRUD Operations/`      | Shell operations                  | `createCollection`, inserts, `find`, update, delete |
+| `Mongoose Intallation/` | Node.js with Mongoose             | Connect → Schema → Model → `save()`                 |
+| `Exercise-1/`           | Node.js file system (not MongoDB) | Organising files by extension                       |
+| `Exercise-2/`           | Application structure             | Employee model and views                            |
+>>>>>>> Stashed changes
 
 Important areas:
 
@@ -738,6 +1003,7 @@ mongodb://localhost:27017/
 use myDatabase
 ```
 
+<<<<<<< Updated upstream
 ### Create collection
 
 ```javascript
@@ -837,6 +1103,17 @@ MongoDB
 ```
 
 ### Model 5 — Query Thinking
+=======
+## Future Learning Path
+
+| Area          | Topics                                                                             |
+| ------------- | ---------------------------------------------------------------------------------- |
+| Querying      | Array and nested-document queries, projection, sorting, pagination                 |
+| Aggregation   | `$match`, `$group`, `$project`, `$sort`, `$lookup`, `$unwind`                      |
+| Data modeling | Relationships, denormalization, access-pattern-driven design                       |
+| Performance   | Compound indexes, explain plans, read and write performance                        |
+| Production    | Atlas, authentication, authorization, transactions, backups, connection management |
+>>>>>>> Stashed changes
 
 ```text
 Collection
@@ -1026,6 +1303,7 @@ Use the handbook together with the practical examples.
 Computer Engineering Student
 Software Engineering • Backend • Full-Stack • AI/ML
 
+<<<<<<< Updated upstream
 ---
 
 <p align="center">
@@ -1040,3 +1318,6 @@ Software Engineering • Backend • Full-Stack • AI/ML
 ## 📜 License
 
 This repository is primarily maintained for **personal learning and technical reference**.
+=======
+This repository is primarily maintained for personal learning and technical reference.
+>>>>>>> Stashed changes
