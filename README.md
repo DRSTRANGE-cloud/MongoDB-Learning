@@ -381,51 +381,6 @@ db.users.updateOne({ name: "Deepak" }, { $set: { age: 21 } })
 db.users.deleteOne({ name: "Deepak" })                  // delete
 ```
 
-## Mental Models
-
-| Model | Flow |
-|---|---|
-| Database structure | Database → Collection → Document → Field |
-| CRUD | Create → Read → Update → Delete |
-| Mongoose | Connect → Schema → Model → Document → Query / Save |
-| Backend | Client → Express → Application logic → Mongoose → MongoDB |
-| Query thinking | Collection → Filter → Operation → Result |
-
-## Learning Method
-
-```text
-Read → Understand → Implement → Experiment → Debug → Document → Repeat
-```
-
-Read the matching part of **MongoDB Handbook.pdf**, code it, inspect the result, then record it:
-
-```text
-Concept:
-What is it, and why does it exist?
-When should I use it?
-How does it work?
-Basic syntax and a small example:
-Common mistakes:
-Performance considerations:
-Where did I use it?
-```
-
-## Future Learning Path
-
-| Area | Topics |
-|---|---|
-| Querying | Array and nested-document queries, projection, sorting, pagination |
-| Aggregation | `$match`, `$group`, `$project`, `$sort`, `$lookup`, `$unwind` |
-| Data modeling | Relationships, denormalization, access-pattern-driven design |
-| Performance | Compound indexes, explain plans, read and write performance |
-| Production | Atlas, authentication, authorization, transactions, backups, connection management |
-
-## Repository Philosophy
-
-This repository evolves as my understanding improves: new concepts are added and existing examples are refined.
-
-> The code is the experiment. The README is the memory. The concepts are the real asset.
-
 ## Author
 
 **Deepak Yadav**
