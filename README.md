@@ -64,7 +64,7 @@ Database → Collection → Document → Field
 ```javascript
 {
   _id: ObjectId("..."),            // unique, indexed automatically
-  name: "Asha",
+  name: "John",
   skills: ["js", "node"],          // array
   address: { city: "Pune" }        // embedded document
 }
@@ -90,10 +90,10 @@ Which collection → Which documents → What operation → What changes or retu
 use myDatabase
 db.createCollection("users")   // optional: first insert also creates it
 
-db.users.insertOne({ name: "Asha", age: 20 })
+db.users.insertOne({ name: "John", age: 20 })
 db.users.find({ age: 20 })
-db.users.updateOne({ name: "Asha" }, { $set: { age: 21 } })
-db.users.deleteOne({ name: "Asha" })
+db.users.updateOne({ name: "John" }, { $set: { age: 21 } })
+db.users.deleteOne({ name: "John" })
 ```
 
 **Common update operators**
@@ -153,7 +153,7 @@ db.students.find({ scores: { $elemMatch: { subject: "DBMS", marks: { $gt: 80 } }
 
 ```javascript
 // Embed
-{ name: "Asha", address: { city: "Pune", pin: "411001" } }
+{ name: "John", address: { city: "Pune", pin: "411001" } }
 
 // Reference
 { title: "My post", authorId: ObjectId("...") }
