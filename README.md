@@ -371,13 +371,381 @@ npm install
 node index.js
 ```
 
-MongoDB must be running locally when using `mongodb://127.0.0.1:27017`.
+Make sure MongoDB is running locally when using:
 
-## Author
+```text
+mongodb://localhost:27017/
+```
+
+---
+
+# 📖 Quick MongoDB Reference
+
+### Select database
+
+```javascript
+use myDatabase
+```
+
+### Create collection
+
+```javascript
+db.createCollection("users")
+```
+
+### Insert
+
+```javascript
+db.users.insertOne({
+  name: "Deepak",
+  age: 20
+})
+```
+
+### Read
+
+```javascript
+db.users.find()
+```
+
+### Filter
+
+```javascript
+db.users.find({
+  age: 20
+})
+```
+
+### Update
+
+```javascript
+db.users.updateOne(
+  { name: "Deepak" },
+  { $set: { age: 21 } }
+)
+```
+
+### Delete
+
+```javascript
+db.users.deleteOne({
+  name: "Deepak"
+})
+```
+
+---
+
+# 🧠 My MongoDB Mental Models
+
+These are the concepts I want to remember rather than memorizing syntax.
+
+### Model 1 — Database Structure
+
+```text
+Database
+   ↓
+Collection
+   ↓
+Document
+   ↓
+Field
+```
+
+### Model 2 — CRUD
+
+```text
+CREATE → READ → UPDATE → DELETE
+```
+
+### Model 3 — Mongoose
+
+```text
+Connect
+  ↓
+Schema
+  ↓
+Model
+  ↓
+Document
+  ↓
+Query / Save / Update / Delete
+```
+
+### Model 4 — Backend
+
+```text
+Client
+  ↓
+Express
+  ↓
+Application Logic
+  ↓
+Mongoose
+  ↓
+MongoDB
+```
+
+### Model 5 — Query Thinking
+
+```text
+Collection
+     ↓
+Filter
+     ↓
+Operation
+     ↓
+Result
+```
+
+---
+
+# 📚 Learning Method
+
+For every new concept, follow this loop:
+
+```text
+        ┌─────────────┐
+        │  📖 Learn   │
+        └──────┬──────┘
+               ↓
+        ┌─────────────┐
+        │ 🧠 Understand│
+        └──────┬──────┘
+               ↓
+        ┌─────────────┐
+        │ 💻 Implement│
+        └──────┬──────┘
+               ↓
+        ┌─────────────┐
+        │ 🧪 Experiment│
+        └──────┬──────┘
+               ↓
+        ┌─────────────┐
+        │ 🐛 Debug    │
+        └──────┬──────┘
+               ↓
+        ┌─────────────┐
+        │ 📝 Document │
+        └──────┬──────┘
+               │
+               └──────────────→ 🔁 Repeat
+```
+
+The objective is:
+
+> **Don't just remember the syntax. Understand the system behind the syntax.**
+
+---
+
+# 🚀 Future Learning Path
+
+The repository will gradually expand toward production-level MongoDB knowledge.
+
+```text
+                    MongoDB
+                       │
+        ┌──────────────┼──────────────┐
+        ↓              ↓              ↓
+     Queries        Modeling       Mongoose
+        │              │              │
+        ↓              ↓              ↓
+   Operators       Relations       Validation
+        │              │              │
+        ↓              ↓              ↓
+  Projection      Embedding      Middleware
+        │          vs Reference       │
+        ↓              │              ↓
+    Sorting            │          Transactions
+        │              │
+        ↓              ↓
+   Pagination      Data Design
+        │
+        └──────────────┬──────────────┘
+                       ↓
+                 Aggregation
+                       ↓
+                    Indexes
+                       ↓
+                 Performance
+                       ↓
+                MongoDB Atlas
+                       ↓
+                Production APIs
+```
+
+### 🔭 Topics to Explore
+
+#### 🔎 Querying
+
+* Query operators
+* Comparison operators
+* Logical operators
+* Array queries
+* Nested document queries
+* Projection
+* Sorting
+* Pagination
+
+#### 📊 Aggregation
+
+* Aggregation pipeline
+* `$match`
+* `$group`
+* `$project`
+* `$sort`
+* `$lookup`
+* `$unwind`
+
+#### 🧱 Data Modeling
+
+* Embedding
+* Referencing
+* One-to-one
+* One-to-many
+* Many-to-many
+* Denormalization
+* Access-pattern-driven design
+
+#### ⚡ Performance
+
+* Indexes
+* Compound indexes
+* Query optimization
+* Explain plans
+* Read/write performance
+
+#### 🔐 Production
+
+* MongoDB Atlas
+* Authentication
+* Authorization
+* Transactions
+* Backups
+* Security
+* Connection management
+* Environment configuration
+
+---
+
+# 📕 Reference Material
+
+The repository includes:
+
+**MongoDB Handbook.pdf**
+
+Use the handbook together with the practical examples.
+
+### Recommended workflow
+
+```text
+📕 Read
+ ↓
+🧠 Understand
+ ↓
+💻 Code
+ ↓
+🧪 Test
+ ↓
+🔍 Inspect result
+ ↓
+🔧 Modify
+ ↓
+📝 Record learning
+```
+
+---
+
+# 📝 Personal Learning Notes
+
+For every new MongoDB concept, document it using:
+
+```text
+Concept:
+────────────────────────────
+
+What is it?
+
+Why does it exist?
+
+When should I use it?
+
+How does it work?
+
+Basic syntax:
+
+Small example:
+
+Common mistakes:
+
+Performance considerations:
+
+Where did I use it?
+```
+
+This turns the repository into a **personal knowledge base** rather than a collection of copied tutorials.
+
+---
+
+# 🧰 Tech Stack
+
+<p align="center">
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" />
+  <img src="https://img.shields.io/badge/Mongoose-880000?style=flat-square&logo=mongoose&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" />
+  <img src="https://img.shields.io/badge/EJS-B4CA65?style=flat-square&logo=ejs&logoColor=black" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
+</p>
+
+---
+
+# 📊 Repository Philosophy
+
+This repository is intentionally **evolving**.
+
+New concepts will be added as I learn them, and existing examples may be refactored as my understanding improves.
+
+```text
+Beginner
+   ↓
+Understand
+   ↓
+Implement
+   ↓
+Experiment
+   ↓
+Build
+   ↓
+Optimize
+   ↓
+Production Thinking
+```
+
+> **The code is the experiment.
+> The README is the memory.
+> The concepts are the real asset.**
+
+---
+
+# 👨‍💻 Author
 
 **Deepak Yadav**
-Software Engineering · Backend · Full-Stack · AI/ML
+
+Computer Engineering Student
+Software Engineering • Backend • Full-Stack • AI/ML
+
+---
+
+<p align="center">
+
+### 🌱 Learning MongoDB one concept at a time.
+
+**Learn. Build. Debug. Understand. Repeat.**
+
+</p>
+
+---
 
 ## License
 
-This repository is primarily maintained for personal learning and technical reference.
+This repository is primarily maintained for **personal learning and technical reference**.
